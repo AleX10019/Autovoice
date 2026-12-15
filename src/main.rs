@@ -74,6 +74,10 @@ fn load_configs() -> Vec<AccountConfig> {
 
 #[tokio::main]
 async fn main() {
+    rustls::crypto::ring::default_provider()
+        .install_default()
+        .expect("Không thể khởi tạo rustls CryptoProvider");
+
     let configs = load_configs();
     println!("Khởi động Discord AutoVoice (Rust) cho {} tài khoản...", configs.len());
 
