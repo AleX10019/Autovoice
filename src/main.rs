@@ -155,15 +155,23 @@ async fn run_gateway(
                     }
                 }));
 
-                let identify = json!({
+let identify = json!({
                     "op": 2,
                     "d": {
                         "token": cfg.token,
+                        "capabilities": 16381,
                         "properties": {
-                            "os": "linux",
-                            "browser": "Discord Client",
-                            "device": "desktop"
-                        }
+                            "os": "Windows",
+                            "browser": "Chrome",
+                            "device": ""
+                        },
+                        "presence": {
+                            "status": "online",
+                            "since": 0,
+                            "activities": [],
+                            "afk": false
+                        },
+                        "compress": false
                     }
                 })
                 .to_string();
